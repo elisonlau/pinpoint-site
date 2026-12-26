@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pinpoint.ai-pc.top/sitemap.xml
