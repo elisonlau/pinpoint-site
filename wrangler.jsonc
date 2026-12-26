@@ -1,0 +1,7 @@
+{
+  // Cloudflare 项目名，要和后台完全一样
+  "name": "calm-violet-c31f",
+  "compatibility_date": "2026-12-01",
+  // 只有 public/ 里的文件会公开
+  "assets": { "directory": "./public" }
+}
