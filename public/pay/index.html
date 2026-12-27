@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- 付款页。由主聊天维护（代码说明见项目文档“开发/模块说明.md”的 E1）。Paddle 只在审核过的域名上弹付款框，所以付款放在官网。
+     网址 # 后面是一次性的付款编号，凭它向后端取要买什么；?_ptxn= 是 Paddle 自己发的付款链接（例如续费扣款失败时），由 Paddle.js 自动打开。 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Pinpoint</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/guide.css">
+<style>
+html,body{height:100%}body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.pay{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:32px 20px;box-sizing:border-box}
+.pay p{margin:0;max-width:34ch;overflow-wrap:anywhere}
+.pay .sp{width:36px;height:36px;border:3px solid #DAD7D0;border-top-color:#FF4326;border-radius:50%;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.pay .sp{animation-duration:4s}}
+.pay button,.pay .bk{font:inherit;min-height:48px;padding:0 26px;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;box-sizing:border-box;text-decoration:none}
+.pay button{border:0;background:#111;color:#fff;cursor:pointer}.pay [hidden]{display:none}
+.pay button:focus-visible,.pay a:focus-visible{outline:3px solid #FF4326;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="/"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11" stroke="#F4F2EE" stroke-width="2"/><circle cx="14" cy="14" r="4.5" fill="#FF4326"/><path d="M14 0v6M14 22v6M0 14h6M22 14h6" stroke="#F4F2EE" stroke-width="2"/></svg>Pinpoint</a></div></header>
+<main class="pay">
+<div class="sp" id="sp"></div>
+<p id="msg" role="status">Opening secure checkout…</p>
+<button type="button" id="again" hidden>Try again</button>
+<a class="bk" id="bk" href="https://app.pinpoint.ai-pc.top/" hidden>Back to Pinpoint</a>
+</main>
+<footer><div class="w"><p><a href="/#/pricing">Pricing</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund/">Refunds</a></p><p>Pinpoint is operated by Liu Xi. © 2026</p></div></footer>
+<script>
+(function(){
+var API=location.hostname==='localhost'?'http://localhost:8000':'https://ppapi.ai-pc.top',$=function(i){return document.getElementById(i)},T={
+en:['Opening secure checkout…','The payment page didn’t load. You haven’t been charged.','This payment link has expired. You haven’t been charged.','Payment received. Taking you back…','Try again','Back to Pinpoint'],
+zh:['正在打开付款页…','付款页没打开，没有扣款。','这个付款链接过期了，没有扣款。','付款成功，正在返回…','再试一次','回到 Pinpoint'],
+'zh-TW':['正在開啟付款頁…','付款頁沒有開啟，沒有扣款。','這個付款連結已過期，沒有扣款。','付款成功，正在返回…','再試一次','回到 Pinpoint'],
+ja:['決済ページを開いています…','決済ページを開けませんでした。料金は発生していません。','この決済リンクは期限切れです。料金は発生していません。','お支払いが完了しました。戻ります…','もう一度試す','Pinpoint に戻る'],
+es:['Abriendo el pago seguro…','No se pudo abrir la página de pago. No se te ha cobrado.','Este enlace de pago ha caducado. No se te ha cobrado.','Pago recibido. Volviendo…','Reintentar','Volver a Pinpoint'],
+fr:['Ouverture du paiement sécurisé…','La page de paiement ne s’est pas ouverte. Rien n’a été débité.','Ce lien de paiement a expiré. Rien n’a été débité.','Paiement reçu. Retour en cours…','Réessayer','Retour à Pinpoint'],
+de:['Sichere Zahlung wird geöffnet…','Die Zahlungsseite konnte nicht geladen werden. Es wurde nichts abgebucht.','Dieser Zahlungslink ist abgelaufen. Es wurde nichts abgebucht.','Zahlung erhalten. Du wirst zurückgeleitet…','Erneut versuchen','Zurück zu Pinpoint']},
+key=location.hash.slice(1),own=/[?&]_ptxn=/.test(location.search),lang=navigator.language||'en',t,done=false,d;
+function words(l){l=/^zh-(TW|HK|Hant)/i.test(l)?'zh-TW':T[l]?l:l.slice(0,2);t=T[l]||T.en;document.documentElement.lang=T[l]?l:'en';$('again').textContent=t[4];$('bk').textContent=t[5]}
+function say(i,spin,again){$('msg').textContent=t[i];$('sp').hidden=!spin;$('again').hidden=!again;$('bk').hidden=!!spin}
+function pad(l){return l==='zh'?'zh-Hans':l==='zh-TW'?'zh-Hant':l}
+function script(){return window.Paddle?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.paddle.com/paddle/v2/paddle.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function on(e){
+  if(e.name==='checkout.completed'){done=true;say(3,true);if(d.ok)setTimeout(function(){location.replace(d.ok)},1500);else say(3,false)}
+  else if(e.name==='checkout.closed'&&!done){if(d.no)location.replace(d.no);else say(0,false,false),$('msg').textContent=''}
+  else if(e.name==='checkout.error'&&!done)say(1,false,true)}
+function run(){
+  say(0,true);
+  if(!key&&!own){location.replace('/#/pricing');return}
+  fetch(API+'/api/billing/ticket/'+(own?'config':encodeURIComponent(key))).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){
+    d=x;if(x.app)$('bk').href=x.no||x.app+'/';if(x.lang)words(x.lang);
+    if(x.gone){say(2,false);return}
+    if(x.paid){location.replace(x.ok);return}
+    return script().then(function(){
+      if(x.env!=='production')Paddle.Environment.set('sandbox');
+      Paddle.Initialize({token:x.token,eventCallback:on});
+      if(!own)Paddle.Checkout.open({items:[{priceId:x.price,quantity:1}],customer:{email:x.email},customData:x.custom,settings:{locale:pad(x.lang),displayMode:'overlay',theme:'light'}})})
+  }).catch(function(){say(1,false,true)})}
+$('again').onclick=function(){location.reload()};
+addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+words(lang);run()})();
+</script>
+</body>
+</html>
