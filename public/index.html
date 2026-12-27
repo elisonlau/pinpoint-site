@@ -477,21 +477,36 @@ footer{background:var(--ink);color:#A9B6C8;font-size:14px}
 
 <!-- DEVELOPERS -->
 <div data-page="developers" hidden>
-<section class="dark ph"><div class="wrap"><p class="eb" data-t="nDev"></p><h1 data-t="devTitle"></h1><p class="lead" data-t="au3t"></p><p style="margin-top:28px"><a href="#/pricing" class="btn bp" data-t="devBtn"></a></p></div></section>
+<section class="dark ph"><div class="wrap"><p class="eb" data-t="nDev"></p><h1 data-t="devTitle"></h1><p class="lead" data-t="au3t"></p><p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a href="https://app.pinpoint.ai-pc.top/#/dev" class="btn bp" data-t="devBtn"></a><a href="https://app.pinpoint.ai-pc.top/docs/" id="devDocs" class="btn" style="color:#fff;border:1px solid #64748B" data-t="devDoc"></a></p></div></section>
 <section class="sec"><div class="wrap">
 <p class="eb" data-t="devSample"></p>
-<pre class="code mono">POST /v1/assess
-{ "language": "zh-CN", "text": "十", "audio": "&lt;wav&gt;" }
+<pre class="code mono" tabindex="0">curl https://ppapi.ai-pc.top/api/v1/assess \
+  -H "Authorization: Bearer $PINPOINT_KEY" \
+  -F language=en-US \
+  -F text="think" \
+  -F audio=@think.wav
 
 200 OK
 {
-  "score": 72,
-  "phonemes": [
-    { "symbol": "sh", "type": "initial", "score": 41, "heard": "s" },
-    { "symbol": "i",  "type": "final",   "score": 93 },
-    { "symbol": "2",  "type": "tone",    "score": 95 }
-  ]
+  "status": "ok",
+  "type": "word",
+  "score": 83,
+  "words": [
+    {
+      "text": "think",
+      "result": "wrong",
+      "score": 83,
+      "phonemes": [
+        { "symbol": "θ", "result": "wrong", "score": 32, "heard": "s" },
+        { "symbol": "ɪ", "result": "ok", "score": 100 },
+        { "symbol": "ŋ", "result": "ok", "score": 100 },
+        { "symbol": "k", "result": "ok", "score": 100 }
+      ]
+    }
+  ],
+  "billed": 0.003
 }</pre>
+<p class="mu" style="font-size:14px;margin-top:14px" data-t="devNote"></p>
 </div></section>
 </div>
 
@@ -765,7 +780,7 @@ f1:['布置跟读作业','Assign read-aloud tasks','音読課題の配信','Asig
 f2:['自动批改','Automatic grading','自動採点','Corrección automática'],f2t:['每段录音自动给出音素级评分，不用逐个去听。','Every recording gets phoneme-level scores automatically — no need to listen one by one.','録音ごとに音素レベルで自動採点。一つずつ聞く必要はありません。','Cada grabación recibe una puntuación por fonema, sin escucharlas una a una.'],
 f3:['班级报告','Class reports','クラスレポート','Informes de clase'],f3t:['看出全班共同的薄弱音，调整教学重点。','Spot the sounds the whole class struggles with and adjust your teaching.','クラス全体の苦手な音を把握し、指導の重点を調整。','Detecta los sonidos que cuestan a toda la clase y ajusta tu enseñanza.'],
 devTitle:['把音素级评估接进你的产品','Phoneme-level scoring for your product','音素レベル評価をあなたのプロダクトに','Evaluación por fonemas para tu producto'],
-devBtn:['申请提前使用','Request early access','先行利用を申し込む','Solicitar acceso anticipado'],
+devBtn:['获取 API 密钥','Get an API key','API キーを取得','Obtener una clave de API'],devDoc:['技术文档','Documentation','技術ドキュメント','Documentación'],devNote:['示例有删减，完整字段见技术文档。分数表示模型有多大把握，不是真人打分。','Shortened example. See the documentation for every field. Scores show how confident our model is. They aren’t grades from a human rater.','例は一部省略しています。全項目は技術ドキュメントをご覧ください。スコアはモデルの確信度で、人による採点ではありません。','Ejemplo abreviado. Todos los campos están en la documentación. La puntuación indica la confianza del modelo; no es una nota humana.'],
 devSample:['示例请求与返回','Sample request & response','リクエストとレスポンスの例','Ejemplo de solicitud y respuesta'],
 prH2:['先免费试，再决定','Try it free, then decide','まず無料で試してから','Pruébalo gratis y luego decide'],
 price:['[价格]','[Price]','[価格]','[Precio]'],
@@ -1002,7 +1017,7 @@ function renderPricing(){
 }
 $('bill').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;BILL=x.dataset.b;renderPricing()});
 /* ---------- i18n ---------- */
-function applyLang(){
+function applyLang(){const dd=$('devDocs');if(dd)dd.href='https://app.pinpoint.ai-pc.top/docs/'+(/^zh/.test(LS[li])?'#zh':'');
   document.documentElement.lang=LANGS[li].h;
   document.title=/^zh/.test(LS[li])?'Pinpoint 点音：找出你读错的那个音':LS[li]==='en'?'Pinpoint: Find the Exact Sound You Mispronounce':'Pinpoint';
   document.querySelectorAll('[data-t]').forEach(el=>{let v=tr(el.dataset.t);if(v)el.innerHTML=v});

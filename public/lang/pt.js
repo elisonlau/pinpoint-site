@@ -76,7 +76,7 @@ funEb:"Sons fáceis de confundir",funH2:"Um som errado, um sentido totalmente di
 tTitle:"Teste de pronúncia grátis",tLead:"Grave uma frase e receba na hora um relatório por fonema.",tSoon:"O teste online chega em breve.",tBack:"Ver a demonstração primeiro",
 schTitle:"Veja a pronúncia de cada aluno",f1:"Passar leituras em voz alta",f1t:"Escolha um texto ou envie seu material e mande para a turma toda.",
 f2:"Correção automática",f2t:"Cada gravação recebe notas por fonema automaticamente — sem ouvir uma por uma.",f3:"Relatórios da turma",f3t:"Encontre os sons em que a turma toda tem dificuldade e ajuste o foco das aulas.",
-devTitle:"Avaliação por fonema para o seu produto",devBtn:"Pedir acesso antecipado",devSample:"Exemplo de requisição e resposta",
+devTitle:"Avaliação por fonema para o seu produto","devBtn":"Obter chave de API","devDoc":"Documentação","devNote":"Exemplo resumido. Todos os campos estão na documentação. A pontuação indica a confiança do modelo; não é uma nota humana.",devSample:"Exemplo de requisição e resposta",
 prH2:"Teste grátis e depois decida",p1:"Grátis",p2b:"Assinar Pro",
 fTag:"Diagnóstico de pronúncia por fonema para chinês, inglês, espanhol, japonês, francês e alemão.",fProd:"Produto",fFor:"Para quem",fCo:"Contato",privacy:"Privacidade",terms:"Termos",
 kHard:"Os sons que mais dão problema",kListen:"Ouvir","kTts":"O chinês usa gravações reais; os outros idiomas usam principalmente vozes de IA.",

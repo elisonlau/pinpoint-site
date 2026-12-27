@@ -76,7 +76,7 @@ funEb:"Leicht verwechselbare Laute",funH2:"Ein falscher Laut, eine ganz andere B
 tTitle:"Kostenloser Aussprachetest",tLead:"Nimm einen Satz auf und erhalte sofort einen Bericht auf Phonem-Ebene.",tSoon:"Der Online-Test kommt bald.",tBack:"Erst die Demo ansehen",
 schTitle:"Die Aussprache jedes Lernenden sichtbar machen",f1:"Vorleseaufgaben vergeben",f1t:"Wähle einen Text oder lade eigenes Material hoch und schick es an die ganze Klasse.",
 f2:"Automatische Korrektur",f2t:"Jede Aufnahme erhält automatisch Bewertungen auf Phonem-Ebene – kein einzelnes Anhören mehr.",f3:"Klassenberichte",f3t:"Erkenne die Laute, mit denen die ganze Klasse kämpft, und passe deinen Unterricht an.",
-devTitle:"Phonem-Bewertung für dein Produkt",devBtn:"Frühzugang anfragen",devSample:"Beispielanfrage und -antwort",
+devTitle:"Phonem-Bewertung für dein Produkt","devBtn":"API-Schlüssel holen","devDoc":"Dokumentation","devNote":"Gekürztes Beispiel. Alle Felder stehen in der Dokumentation. Der Wert zeigt, wie sicher unser Modell ist, und ist keine Note von Menschen.",devSample:"Beispielanfrage und -antwort",
 prH2:"Erst gratis testen, dann entscheiden",p1:"Gratis",p2b:"Pro holen",
 fTag:"Aussprachediagnose auf Phonem-Ebene für Chinesisch, Englisch, Spanisch, Japanisch, Französisch und Deutsch.",fProd:"Produkt",fFor:"Für wen",fCo:"Kontakt",privacy:"Datenschutz",terms:"AGB",
 kHard:"Die häufigsten Stolpersteine",kListen:"Anhören","kTts":"Chinesisch: echte Aufnahmen. Die anderen Sprachen: überwiegend KI-Stimmen.",

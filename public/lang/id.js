@@ -76,7 +76,7 @@ funEb:"Bunyi yang mudah tertukar",funH2:"Satu bunyi salah, artinya berubah total
 tTitle:"Tes pelafalan gratis",tLead:"Rekam satu kalimat dan langsung dapatkan laporan tingkat fonem.",tSoon:"Tes online segera hadir.",tBack:"Lihat demo dulu",
 schTitle:"Lihat pelafalan setiap siswa",f1:"Beri tugas membaca nyaring",f1t:"Pilih teks atau unggah materimu sendiri lalu kirim ke seluruh kelas.",
 f2:"Penilaian otomatis",f2t:"Setiap rekaman otomatis dinilai sampai tingkat fonem — tidak perlu didengarkan satu per satu.",f3:"Laporan kelas",f3t:"Temukan bunyi yang sulit bagi seluruh kelas dan sesuaikan fokus mengajarmu.",
-devTitle:"Penilaian tingkat fonem untuk produkmu",devBtn:"Minta akses awal",devSample:"Contoh permintaan dan respons",
+devTitle:"Penilaian tingkat fonem untuk produkmu","devBtn":"Dapatkan kunci API","devDoc":"Dokumentasi","devNote":"Contoh diringkas. Semua kolom ada di dokumentasi. Skor menunjukkan tingkat keyakinan model, bukan nilai dari manusia.",devSample:"Contoh permintaan dan respons",
 prH2:"Coba gratis dulu, baru putuskan",p1:"Gratis",p2b:"Ambil Pro",
 fTag:"Diagnosis pelafalan tingkat fonem untuk bahasa Mandarin, Inggris, Spanyol, Jepang, Prancis, dan Jerman.",fProd:"Produk",fFor:"Untuk siapa",fCo:"Kontak",privacy:"Privasi",terms:"Ketentuan",
 kHard:"Bunyi yang paling sering salah",kListen:"Dengar","kTts":"Bahasa Mandarin memakai rekaman asli; bahasa lain sebagian besar memakai suara AI.",

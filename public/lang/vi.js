@@ -76,7 +76,7 @@ funEb:"Những âm dễ nhầm",funH2:"Sai một âm, nghĩa khác hẳn",funHin
 tTitle:"Kiểm tra phát âm miễn phí",tLead:"Ghi âm một câu và nhận ngay báo cáo đến từng âm vị.",tSoon:"Bài kiểm tra trực tuyến sắp ra mắt.",tBack:"Xem minh họa trước",
 schTitle:"Thấy rõ phát âm của từng học viên",f1:"Giao bài đọc to",f1t:"Chọn bài khóa hoặc tải tài liệu của bạn lên và gửi cho cả lớp.",
 f2:"Chấm tự động",f2t:"Mỗi bản ghi âm được chấm tự động đến từng âm vị — không cần nghe từng bài.",f3:"Báo cáo lớp",f3t:"Thấy những âm cả lớp cùng gặp khó để điều chỉnh trọng tâm giảng dạy.",
-devTitle:"Chấm điểm âm vị cho sản phẩm của bạn",devBtn:"Đăng ký dùng sớm",devSample:"Ví dụ yêu cầu và phản hồi",
+devTitle:"Chấm điểm âm vị cho sản phẩm của bạn","devBtn":"Lấy khóa API","devDoc":"Tài liệu","devNote":"Ví dụ rút gọn. Xem đầy đủ các trường trong tài liệu. Điểm cho biết độ tin cậy của mô hình, không phải điểm do người chấm.",devSample:"Ví dụ yêu cầu và phản hồi",
 prH2:"Dùng thử miễn phí, rồi hãy quyết định",p1:"Miễn phí",p2b:"Nâng cấp Pro",
 fTag:"Chẩn đoán phát âm đến từng âm vị cho tiếng Trung, Anh, Tây Ban Nha, Nhật, Pháp và Đức.",fProd:"Sản phẩm",fFor:"Dành cho ai",fCo:"Liên hệ",privacy:"Quyền riêng tư",terms:"Điều khoản",
 kHard:"Những âm hay sai nhất",kListen:"Nghe","kTts":"Tiếng Trung dùng bản thu thật, các ngôn ngữ khác chủ yếu dùng giọng AI.",
