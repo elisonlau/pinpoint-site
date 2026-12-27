@@ -309,7 +309,7 @@ footer{background:var(--ink);color:#A9B6C8;font-size:14px}
 </nav>
 <div class="right">
 <select class="lsel" id="lsw" aria-label="Language"></select>
-<a href="#/" data-app="free" class="btn bp" style="min-height:40px;padding:0 16px" data-t="ctaTest"></a>
+<a href="#/" data-app="test" class="btn bp" style="min-height:40px;padding:0 16px" data-t="ctaTest"></a>
 <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div>
 </div>
@@ -325,7 +325,7 @@ footer{background:var(--ink);color:#A9B6C8;font-size:14px}
 <p class="eb" style="margin:0;color:#7FB8D9" data-t="heroEb"></p>
 <h1 class="h1" data-t="heroTitle"></h1>
 <p style="margin:0;font-size:18px;line-height:1.7;color:#A9B6C8" data-t="heroSub"></p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#/" data-app="free" class="btn bp" data-t="ctaTest1"></a><button class="btn bg" data-scroll="compare" data-t="cta2"></button></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#/" data-app="test" class="btn bp" data-t="ctaTest1"></a><button class="btn bg" data-scroll="compare" data-t="cta2"></button></div><p style="margin:12px 0 0;font-size:14px;color:#A9B6C8" data-t="ctaNote"></p>
 </div>
 <div class="app" id="demo">
 <div class="apbar"><div style="display:flex;align-items:center;gap:12px"><span class="dots"><i></i><i></i><i></i></span><span data-t="apTitle"></span></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button class="snd" id="snd" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wv" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mx" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="sndL"></span></button><div class="ltabs" id="ltabs"></div></div></div>
@@ -414,7 +414,7 @@ footer{background:var(--ink);color:#A9B6C8;font-size:14px}
 <section class="dark" style="padding:88px 0">
 <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
 <h2 class="h2" style="margin:0;max-width:640px" data-t="band"></h2>
-<a href="#/" data-app="free" class="btn bp" data-t="ctaTest1"></a>
+<a href="#/" data-app="test" class="btn bp" data-t="ctaTest1"></a>
 </div>
 </section>
 </div>
@@ -791,6 +791,7 @@ fProd:['产品','Product','プロダクト','Producto'],fFor:['适合谁','Who i
 contact:['elisonliu@gmail.com','elisonliu@gmail.com','elisonliu@gmail.com','elisonliu@gmail.com'],privacy:['隐私政策','Privacy','プライバシーポリシー','Privacidad'],terms:['服务条款','Terms','利用規約','Términos']
 };
 Object.assign(T,{
+ctaNote:['读 4 条，约 1 分钟，不用注册','Read 4 short things. About a minute, no sign-up.','4つ読むだけ。約1分、登録不要','Lee 4 cosas cortas. Un minuto, sin registrarte.'],
 exNote:['Pinpoint 和这些考试的主办方没有关系。我们不打分，也不预测成绩。考试名称是各主办方的商标。','Pinpoint is not affiliated with or endorsed by the organizations that run these exams. We don’t give scores or predict results. Exam names are trademarks of their owners.','Pinpoint は各試験の主催団体とは関係がなく、公認も受けていません。採点や結果の予測は行いません。試験名は各団体の商標です。','Pinpoint no está afiliado a las entidades que organizan estos exámenes ni cuenta con su aval. No damos notas ni predecimos resultados. Los nombres de los exámenes son marcas de sus titulares.'],
 fCopy:['© 2026 Liu Xi','© 2026 Liu Xi','© 2026 Liu Xi','© 2026 Liu Xi'],fOf:['Pinpoint 由 Liu Xi 运营','Pinpoint is operated by Liu Xi','Pinpoint は Liu Xi が運営しています','Pinpoint está operado por Liu Xi'],
 refund:['退款政策','Refunds','返金ポリシー','Reembolsos'],credits:['版权信息','Audio credits','音声クレジット','Créditos de audio']
@@ -997,7 +998,7 @@ $('leadF').addEventListener('submit',async e=>{
 
 /* ---------- 进入用户页面（注册 / 登录）---------- */
 const APP_URL=window.PP_APP_URL??'https://app.pinpoint.ai-pc.top';   /* 用户页面地址 */
-function goApp(intent){location.href=APP_URL+'/?lang='+encodeURIComponent(LS[li])+'&intent='+encodeURIComponent(intent||'free')+(window.ppSrc?ppSrc():'')+'#/signup'}
+function goApp(intent){location.href=APP_URL+'/?lang='+encodeURIComponent(LS[li])+'&intent='+encodeURIComponent(!intent||intent==='test'?'free':intent)+(window.ppSrc?ppSrc():'')+(intent==='test'?'#/test':'#/signup')}   /* test：不用注册，直接测发音 */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-app]');if(a){e.preventDefault();goApp(a.dataset.app)}});
 
 /* ---------- 口语考试：要整块隐藏时把 true 改成 false ---------- */
@@ -1118,7 +1119,7 @@ function renderKB(){
    <button class="btn bo spk" data-a="audio/kb/${L.c}${i}.mp3" aria-label="${esc(tr('kListen'))}: ${esc(x.ex)}" style="align-self:flex-start;min-height:44px;padding:0 16px">▶ ${esc(tr('kListen'))}</button></div>`).join('')}</div>
   <p class="note" style="margin-top:14px;color:var(--mu)">${esc(tr('kTts'))}</p>
   <div class="card" style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;background:var(--ink);color:#fff;border-color:var(--ink)">
-   <p style="margin:0;max-width:640px;line-height:1.7">${esc(tr('kCta'))}</p><a href="#/" data-app="free" class="btn bp">${esc(tr('kCtaB'))}</a></div>`;
+   <p style="margin:0;max-width:640px;line-height:1.7">${esc(tr('kCta'))}</p><a href="#/" data-app="test" class="btn bp">${esc(tr('kCtaB'))}</a></div>`;
 }
 document.addEventListener('click',e=>{
   const sp=e.target.closest('.spk');if(sp){e.stopPropagation();kPlay(sp);return}

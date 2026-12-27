@@ -48,7 +48,7 @@ b3:"Pengajaran yang baik seharusnya tidak langka",b3t:"Di mana pun mereka tingga
 abWEb:"Yang kami bangun",abW:"Kami mengembangkan model analisis fonem sendiri. Model ini memecah ucapan menjadi fonem dan menilai masing-masing; untuk bahasa Mandarin, inisial, final, dan nada dinilai terpisah. Pinpoint adalah produk pertama yang dibangun di atasnya, kini mendukung bahasa Mandarin, Inggris, Spanyol, Jepang, Prancis, dan Jerman, dan akan bertambah.",
 coHQ:"Kantor pusat",coHQv:"Beijing, Tiongkok",coMail:"Email",
 nHome:"Beranda",nKnow:"Panduan bunyi",nTest:"Tes gratis",nSvc:"Layanan",nSch:"Sekolah",nDev:"Pengembang",nPrice:"Harga",
-ctaTest:"Tes gratis",ctaTest1:"Coba satu kalimat gratis",cta2:"Kenapa lebih akurat",heroEb:"Diagnosis pelafalan tingkat fonem",
+ctaTest:"Tes gratis","ctaNote":"Baca 4 teks pendek. Sekitar satu menit, tanpa daftar.",ctaTest1:"Coba satu kalimat gratis",cta2:"Kenapa lebih akurat",heroEb:"Diagnosis pelafalan tingkat fonem",
 heroTitle:"Akurat sampai <em>setiap bunyi</em>.<br>Tahu persis di mana salahnya.",
 heroSub:"Ucapkan satu kalimat. Kami memecahnya menjadi fonem dan memeriksa satu per satu — bukan sekadar skor, tapi bunyi mana yang salah, mengapa, dan cara memperbaikinya.",
 cap1:"▶ Suara AI membaca kalimat — «{w}» salah diucapkan",cap2:"▶ Penutur asli, yang benar: «{w}»",cap3:"▶ Yang kamu ucapkan (simulasi): «{w1}»",

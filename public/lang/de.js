@@ -48,7 +48,7 @@ b3:"Guter Unterricht darf nicht selten sein",b3t:"Wo auch immer sie leben und wi
 abWEb:"Was wir bauen",abW:"Wir entwickeln unser eigenes Phonem-Analysemodell. Es zerlegt Sprache in einzelne Phoneme und bewertet jedes davon; bei Chinesisch werden Anlaut, Auslaut und Ton getrennt bewertet. Pinpoint ist das erste Produkt auf dieser Grundlage und unterstützt heute Chinesisch, Englisch, Spanisch, Japanisch, Französisch und Deutsch – weitere Sprachen folgen.",
 coHQ:"Hauptsitz",coHQv:"Peking, China",coMail:"E-Mail",
 nHome:"Start",nKnow:"Lautführer",nTest:"Gratis-Test",nSvc:"Dienste",nSch:"Schulen",nDev:"Entwickler",nPrice:"Preise",
-ctaTest:"Gratis-Test",ctaTest1:"Einen Satz gratis testen",cta2:"Warum es genauer ist",heroEb:"Aussprachediagnose auf Phonem-Ebene",
+ctaTest:"Gratis-Test","ctaNote":"4 kurze Texte lesen. Etwa eine Minute, ohne Anmeldung.",ctaTest1:"Einen Satz gratis testen",cta2:"Warum es genauer ist",heroEb:"Aussprachediagnose auf Phonem-Ebene",
 heroTitle:"Erkenne <em>jeden Laut</em>.<br>Sieh genau, was falsch war.",
 heroSub:"Sag einen Satz. Wir zerlegen ihn in Phoneme und prüfen jedes einzelne – nicht nur eine Note, sondern welcher Laut daneben lag, warum und wie du ihn korrigierst.",
 cap1:"▶ Die KI-Stimme liest den Satz – „{w}“ wird falsch ausgesprochen",cap2:"▶ Muttersprachler, richtig: „{w}“",cap3:"▶ Was du gesagt hast (simuliert): „{w1}“",

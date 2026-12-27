@@ -48,7 +48,7 @@ b3:"Un excellent enseignement ne devrait pas être rare",b3t:"Où qu’ils viven
 abWEb:"Ce que nous construisons",abW:"Nous développons notre propre modèle d’analyse des phonèmes. Il découpe la parole en phonèmes et évalue chacun d’eux ; pour le chinois, initiales, finales et tons sont notés séparément. Pinpoint est le premier produit construit sur ce modèle : il prend en charge aujourd’hui le chinois, l’anglais, l’espagnol, le japonais, le français et l’allemand, et d’autres langues suivront.",
 coHQ:"Siège",coHQv:"Pékin, Chine",coMail:"E-mail",
 nHome:"Accueil",nKnow:"Guide des sons",nTest:"Test gratuit",nSvc:"Services",nSch:"Écoles",nDev:"Développeurs",nPrice:"Tarifs",
-ctaTest:"Test gratuit",ctaTest1:"Essayez une phrase gratuitement",cta2:"Pourquoi c’est plus précis",heroEb:"Diagnostic de prononciation au niveau du phonème",
+ctaTest:"Test gratuit","ctaNote":"4 courtes lectures. Environ une minute, sans inscription.",ctaTest1:"Essayez une phrase gratuitement",cta2:"Pourquoi c’est plus précis",heroEb:"Diagnostic de prononciation au niveau du phonème",
 heroTitle:"Repérez <em>chaque son</em>.<br>Voyez exactement ce qui cloche.",
 heroSub:"Dites une phrase. Nous la découpons en phonèmes et vérifions chacun : pas seulement une note, mais quel son était faux, pourquoi et comment le corriger.",
 cap1:"▶ La voix IA lit la phrase — « {w} » est mal prononcé",cap2:"▶ Locuteur natif, correct : « {w} »",cap3:"▶ Ce que vous avez dit (simulé) : « {w1} »",

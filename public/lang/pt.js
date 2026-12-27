@@ -48,7 +48,7 @@ b3:"Ensino excelente não deveria ser raro",b3t:"Onde quer que vivam e quanto qu
 abWEb:"O que construímos",abW:"Desenvolvemos nosso próprio modelo de análise de fonemas. Ele divide a fala em fonemas e avalia cada um; em chinês, inicial, final e tom recebem notas separadas. O Pinpoint é o primeiro produto construído sobre ele e hoje atende chinês, inglês, espanhol, japonês, francês e alemão, com mais idiomas a caminho.",
 coHQ:"Sede",coHQv:"Pequim, China",coMail:"E-mail",
 nHome:"Início",nKnow:"Guia de sons",nTest:"Teste grátis",nSvc:"Serviços",nSch:"Escolas",nDev:"Desenvolvedores",nPrice:"Preços",
-ctaTest:"Teste grátis",ctaTest1:"Teste uma frase grátis",cta2:"Por que é mais preciso",heroEb:"Diagnóstico de pronúncia em nível de fonema",
+ctaTest:"Teste grátis","ctaNote":"Leia 4 itens curtos. Cerca de um minuto, sem cadastro.",ctaTest1:"Teste uma frase grátis",cta2:"Por que é mais preciso",heroEb:"Diagnóstico de pronúncia em nível de fonema",
 heroTitle:"Preciso em <em>cada som</em>.<br>Veja exatamente onde você errou.",
 heroSub:"Diga uma frase. Nós a dividimos em fonemas e verificamos cada um — não só uma nota, mas qual som saiu errado, por quê e como corrigir.",
 cap1:"▶ A voz de IA lê a frase — «{w}» está pronunciado errado",cap2:"▶ Falante nativo, correto: «{w}»",cap3:"▶ O que você disse (simulado): «{w1}»",
