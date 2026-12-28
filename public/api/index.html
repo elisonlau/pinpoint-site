@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinpoint API: pronunciation assessment, sound by sound</title>
+<meta name="description" content="Send a recording and the text it should match. Get back every sound: ok, wrong or unsure, what it sounded like instead, and when. Six languages, one model.">
+<link rel="canonical" href="https://pinpoint.ai-pc.top/api/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pinpoint.ai-pc.top/api/">
+<meta property="og:title" content="Pinpoint API hears the sound that went wrong"><meta property="og:description" content="Pronunciation assessment for developers. Every sound judged, in six languages.">
+<meta property="og:image" content="https://pinpoint.ai-pc.top/api/a/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebAPI","name":"Pinpoint API","description":"Phoneme-level pronunciation assessment for Chinese, English, Japanese, Spanish, French and German.","url":"https://pinpoint.ai-pc.top/api/","documentation":"https://app.pinpoint.ai-pc.top/docs/","termsOfService":"https://pinpoint.ai-pc.top/terms/"}</script>
+<script src="/stat.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans:wght@400;600&family=Noto+Sans+JP:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--pa:#EEF1EF;--sh:#E1E6E3;--in:#0E1A1F;--mu:#50605F;--ln:#C4CDC9;--re:#C92E12;--rb:#FF4326;--gr:#0F6B4F;--am:#8A5A00;
+--s:"Hanken Grotesk","Noto Sans","Noto Sans JP",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,Menlo,monospace;--i:"Noto Sans","Noto Sans JP",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:var(--pa);color:var(--in);font:400 17px/1.6 var(--s)}
+a{color:inherit}.w{max-width:1200px;margin:0 auto;padding:0 28px}h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;text-wrap:balance}p{margin:0}
+:focus-visible{outline:3px solid var(--rb);outline-offset:3px}button{font:inherit;color:inherit;cursor:pointer}
+header .w{display:flex;align-items:center;gap:28px;min-height:72px;font-size:16px}header .b{font-weight:700;text-decoration:none;margin-right:auto;white-space:nowrap}header nav{display:flex;gap:26px;align-items:center}header nav a{text-decoration:none;padding:12px 0}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--in);color:var(--pa);text-decoration:none!important;font-weight:600;border-radius:4px;white-space:nowrap}.btn:hover{background:#22343B}.btn.o{background:none;color:var(--in);box-shadow:inset 0 0 0 1.5px var(--in)}.btn.o:hover{background:var(--sh)}
+header nav .btn{min-height:42px;padding:0 16px}
+.hero{padding:64px 0 40px}.hero h1{font-size:clamp(44px,7.6vw,104px);line-height:.97;letter-spacing:-.045em;max-width:11ch}
+.hr{display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:end;margin-top:32px}.hr p{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:52ch}.cta{display:flex;gap:12px;flex-wrap:wrap}
+.lab{border-top:2px solid var(--in);margin-top:24px}.tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--ln)}
+.tabs button{flex:1 0 auto;min-width:128px;text-align:left;background:none;border:0;border-right:1px solid var(--ln);padding:14px 18px;line-height:1.3}.tabs button:last-child{border-right:0}.tabs small{display:block;font-size:14px;color:var(--mu)}.tabs b{font:600 21px/1.3 var(--i)}.tabs [aria-selected=true]{background:var(--in);color:var(--pa)}.tabs [aria-selected=true] small{color:#AEBDBA}
+.scope{position:relative;height:clamp(180px,24vw,300px);background:repeating-linear-gradient(0deg,transparent 0 24.6%,var(--ln) 24.6% 25%);overflow:hidden}.scope img{position:absolute;inset:0;width:100%;height:100%;display:block}.scope i{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--rb);opacity:0}.scope span{position:absolute;right:8px;font:400 13px/1 var(--m);color:var(--mu);background:var(--pa);padding:2px 4px}
+.play{position:absolute;left:18px;bottom:18px;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:4px;background:var(--rb);color:#160400;font-weight:700;display:flex;gap:10px;align-items:center}.play:hover{background:#FF6148}
+.ph{display:flex;border-top:1px solid var(--in);border-bottom:1px solid var(--in)}.ph div{flex:1;padding:14px 10px 16px;text-align:center;border-right:1px solid var(--ln);min-width:0}.ph div:last-child{border-right:0}.ph b{display:block;font:600 clamp(28px,4.4vw,54px)/1.2 var(--i)}.ph em{font-style:normal;font-size:15px;color:var(--gr)}.ph .x{background:var(--rb);color:#160400}.ph .x em{color:#160400;font-weight:600}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;padding:20px 0 0}.say p:first-child{min-height:4.2em;font-size:21px;line-height:1.4;font-weight:500}.say p+p{color:var(--mu);font-size:15.5px}
+section{padding:88px 0 0}h2{font-size:clamp(32px,4.4vw,56px);line-height:1.04;max-width:18ch}.ld{margin-top:18px;max-width:60ch;font-size:18px;color:#2B3A3E}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:start}.two>*{min-width:0}
+.code{background:var(--in);color:#DCE6E3;border-radius:6px;overflow:hidden}.code .t{display:flex;align-items:center;border-bottom:1px solid #2A3A40}.code .t button{background:none;border:0;padding:13px 16px;color:#A9B9B6;font-size:15px}.code .t [aria-selected=true]{color:#fff;box-shadow:inset 0 -2px var(--rb)}.code .t .cp{margin-left:auto;color:#fff}.code .n{padding:13px 16px;color:#A9B9B6;font-size:15px;border-bottom:1px solid #2A3A40}
+pre{margin:0;padding:20px;overflow:auto;font:400 14px/1.65 var(--m);tab-size:2}pre u{text-decoration:none;color:#FF8A75}pre s{text-decoration:none;color:#8FD3BC}.code+.code{margin-top:16px}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:2px solid var(--in)}.uses div{padding:22px 24px 30px 0;border-bottom:1px solid var(--ln)}.uses div:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--ln)}h3{font-size:21px;line-height:1.25;margin-bottom:8px;letter-spacing:-.01em}.uses p{color:#2B3A3E}
+.vd{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;gap:2px}.vd div{padding:22px 24px 26px;background:var(--sh)}.vd b{font:600 26px/1.2 var(--m);display:block;margin-bottom:8px}.vd .a b{color:var(--gr)}.vd .c b{color:var(--re)}.vd .u b{color:var(--am)}
+.no{margin:40px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.no li{border-top:1px solid var(--ln);padding:14px 0}
+.lt{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 26px}.lt button{min-height:44px;padding:0 18px;background:none;border:1.5px solid var(--in);border-radius:4px;font-weight:500}.lt [aria-pressed=true]{background:var(--in);color:var(--pa)}
+.inv{border-top:2px solid var(--in)}.inv dl{margin:0;display:grid;grid-template-columns:130px 1fr}.inv dt,.inv dd{border-bottom:1px solid var(--ln);padding:16px 0;margin:0}.inv dt{color:var(--mu);font-size:16px;padding-top:22px}.inv dd{display:flex;flex-wrap:wrap;gap:2px 20px;font:500 clamp(22px,2.6vw,32px)/1.5 var(--i)}
+table{width:100%;border-collapse:collapse;margin-top:8px}td,th{text-align:left;padding:15px 12px 15px 0;border-bottom:1px solid var(--ln);vertical-align:top;font-weight:400}th{color:var(--mu);width:42%}td{font-weight:600;font-variant-numeric:tabular-nums}
+.end{margin-top:96px;background:var(--in);color:var(--pa);padding:72px 0 28px}.end h2{max-width:14ch}.end .cta{margin:30px 0 72px}.end .btn{background:var(--rb);color:#160400}.end .btn.o{background:none;color:var(--pa);box-shadow:inset 0 0 0 1.5px var(--pa)}.end .ft{border-top:1px solid #34464C;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;color:#B4C2BF}.end .ft span{margin-left:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){.scope{height:248px}.scope img{height:176px}.scope i{bottom:72px}.scope{background:none}.scope span[style*=bottom]{bottom:76px!important}.play{left:0;bottom:10px}.w{padding:0 20px}.hr,.two,.say,.no{grid-template-columns:minmax(0,1fr)}.uses,.vd{grid-template-columns:1fr}.uses div,.uses div:not(:nth-child(3n+1)){padding-left:0;border-left:0}header nav .h{display:none}.hero{padding-top:36px}section{padding-top:68px}.inv dl{grid-template-columns:1fr}.inv dt{border:0;padding:16px 0 0}.inv dd{padding-top:4px}.tabs button{min-width:112px;padding:12px 14px}.end .ft span{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="b" href="/api/">Pinpoint API</a><nav aria-label="Main"><a class="h" href="#sounds">Sounds</a><a class="h" href="#pricing">Pricing</a><a href="https://app.pinpoint.ai-pc.top/docs/">Docs</a><a class="btn" href="https://app.pinpoint.ai-pc.top/#/dev">Get a key</a></nav></div></header>
+<main>
+<div class="hero"><div class="w">
+<h1>Hear the sound that went wrong.</h1>
+<div class="hr"><p>Send a recording and the text it should match. The API judges every sound: ok, wrong or unsure, what it sounded like instead, and when it happened. One model, six languages.</p><div class="cta"><a class="btn" href="https://app.pinpoint.ai-pc.top/#/dev">Get an API key</a><a class="btn o" href="https://app.pinpoint.ai-pc.top/docs/">Read the docs</a></div></div>
+</div></div>
+<div class="w"><div class="lab" aria-label="Real results">
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="scope"><img id="sg" alt="Spectrogram of the recording" src="a/es0.webp" width="1200" height="300"><i id="hd"></i><span style="top:8px">8 kHz</span><span style="bottom:8px">0</span><button class="play" id="pl"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0L14 8L0 16Z" fill="currentColor"/></svg>Play the mistake</button></div>
+<div class="ph" id="ph"></div>
+<div class="say" aria-live="polite"><p id="tip"></p><p>Real results and tips from our live model, run on December 27, 2026. The voices are synthetic and mispronounce the words on purpose. The boxes show the order of the sounds, not their length.</p></div>
+</div></div>
+
+<section><div class="w two">
+<div><h2>Transcription hides the mistake</h2><p class="ld">Speech-to-text is built to work out what someone meant, so it tends to clean up how they said it.</p><p class="ld">One of our test recordings was transcribed by hand as <i>s’il vous plaire</i>. Whisper large-v3-turbo and Qwen3-ASR-0.6B both wrote <i>s’il vous plaît</i>. Good for captions. No use if you need to know which sound was off.</p><p class="ld">Pinpoint starts from the text you expect and checks the audio against it, sound by sound.</p></div>
+<div>
+<div class="code"><div class="t" role="tablist" id="ct"><button role="tab" aria-selected="true" data-c="curl">curl</button><button role="tab" aria-selected="false" data-c="py">Python</button><button role="tab" aria-selected="false" data-c="js">Node.js</button><button class="cp" id="cp">Copy</button></div><pre tabindex="0"><code id="cd"></code></pre></div>
+<div class="code"><div class="n">Example response, shortened</div><pre tabindex="0"><code>{
+  "status": "ok",
+  "language": "en-US",
+  "words": [{
+    "text": "think",
+    "phonemes": [
+      { "symbol": "θ", <u>"result": "wrong"</u>, "score": 32,
+        <u>"heard": "s"</u>, "start": 0.04,
+        "tip": { "en": "Your θ sounded like s. …" } },
+      { "symbol": "ɪ", <s>"result": "ok"</s>, "score": 100, "start": 0.36 },
+      { "symbol": "ŋ", <s>"result": "ok"</s>, "score": 100, "start": 0.7 },
+      { "symbol": "k", <s>"result": "ok"</s>, "score": 100, "start": 1.02 }
+    ]
+  }],
+  "billed": 0.003
+}</code></pre></div>
+</div></div></section>
+
+<section><div class="w"><h2>Anywhere the way it’s said matters</h2>
+<div class="uses">
+<div><h3>Voice AI</h3><p>Check synthetic speech before it ships. One voice we tried read <i>año</i> as <i>ano</i>, which is a very different word.</p></div>
+<div><h3>Language apps</h3><p>Show learners the exact sound and how to fix it, without building a speech model.</p></div>
+<div><h3>Dubbing and audiobooks</h3><p>Flag foreign words and names that were misread before the file goes out.</p></div>
+<div><h3>Contact centers</h3><p>Let new agents practice the words callers ask them to repeat.</p></div>
+<div><h3>Games and robots</h3><p>Open the door only when the spell is said right.</p></div>
+<div><h3>Speech data</h3><p>Label recordings down to the sound, then send people only the unsure ones.</p></div>
+</div></div></section>
+
+<section><div class="w"><h2>It says so when it isn’t sure</h2><p class="ld">We set the thresholds so that correct speech is rarely marked wrong. The price is that some real mistakes come back as ok or unsure.</p>
+<div class="vd"><div class="a"><b>ok</b>The sound matched. Score 70 to 100.</div><div class="u"><b>unsure</b>Too close to call. Don’t show it as a mistake. Score 50 to 69.</div><div class="c"><b>wrong</b>It sounded like something else, or was missing. Score 0 to 49.</div></div>
+<ul class="no"><li>Too quiet, too noisy or too short? You get <b>retry</b> with the reason, and it’s free.</li><li>It needs the expected text. It doesn’t transcribe free speech.</li><li>It doesn’t judge intonation, rhythm or word stress. It does judge Chinese tones.</li><li>The score is the model’s confidence. It isn’t a human grade or an exam score.</li></ul></div></section>
+
+<section id="sounds"><div class="w"><h2>Every sound it can return</h2><div class="lt" id="lt" role="group" aria-label="Language"></div><div class="inv" id="inv"></div></div></section>
+
+<section id="pricing"><div class="w two"><div><h2>Pay for judgments, not attempts</h2><p class="ld">Errors and retries are free. Top up $10, $50 or $200. Your balance doesn’t expire, and any payment can be refunded in full within 14 days. Tax is extra.</p></div>
+<table><tr><th>Free every month</th><td>200 calls, words and sentences. No card needed</td></tr><tr><th>Word</th><td>$0.003</td></tr><tr><th>Sentence, up to 20 seconds</th><td>$0.005</td></tr><tr><th>Paragraph, up to 2 minutes</th><td>$0.015 per minute, billed by the second</td></tr><tr><th>Rate limit per key</th><td>5 requests a second, 2 at a time</td></tr></table></div></section>
+
+<section><div class="w two"><div><h2>We don’t keep the recording</h2></div><div><p class="ld" style="margin-top:0">Audio is deleted as soon as it’s judged. We don’t store the text or the results, and we don’t train on what you send. For billing we keep the time, language, length, outcome and price of each call.</p><p class="ld">You need your speakers’ consent before you send their recordings. If they’re children, check the rules on children’s voice data first.</p></div></div></section>
+</main>
+<div class="end"><div class="w"><h2>Try it on your worst recording</h2><div class="cta"><a class="btn" href="https://app.pinpoint.ai-pc.top/#/dev">Get an API key</a><a class="btn o" href="mailto:elisonliu@gmail.com?subject=Pinpoint%20API">Tell us what you’re building</a></div>
+<footer class="ft"><a href="/">Pinpoint for learners</a><a href="https://app.pinpoint.ai-pc.top/docs/">Docs</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refund/">Refunds</a><span>Operated by Liu Xi. © 2026</span></footer></div></div>
+<script>
+const $=i=>document.getElementById(i);
+const R=[['es0','Spanish','perro','p e r o',2,'ɾ','The rr in perro was only one tap, which can turn it into another word. Rest your tongue tip behind your top teeth and push air so it trills several times.'],['de0','German','schön','ʃ øː n',1,'oː','The [øː] in schön sounded like [oː]. Tongue as for long e, round your lips, hold it long.'],['fr1','French','un peu','ɛ̃ p ø',2,'u','The eu [ø] in peu sounded like [u]. Tongue as for é, lips round.'],['ja0','Japanese','切手','k i cl t e',2,'','The small っ in 切手 was too short. Hold the air for one full beat, then release the next sound.'],['en2','English','red light','ɹ ɛ d l aɪ t',3,'ɹ','Your l sounded like ɹ. Press your tongue tip behind your top teeth and let the sound pass around the sides.']];
+let au=new Audio(),raf=0;au.preload='none';
+$('tabs').innerHTML=R.map((r,i)=>`<button role="tab" data-i="${i}"><small>${r[1]}</small><b>${r[2]}</b></button>`).join('');
+function pick(i){const r=R[i];stop();au.src='a/'+r[0]+'.mp3';$('sg').src='a/'+r[0]+'.webp';$('sg').alt='Spectrogram of '+r[2]+', mispronounced';[...$('tabs').children].forEach((b,k)=>{b.setAttribute('aria-selected',k==i);b.tabIndex=k==i?0:-1});
+ $('ph').innerHTML=r[3].split(' ').map((p,k)=>k==r[4]?`<div class="x"><b>${p}</b><em>${r[5]?'wrong, heard '+r[5]:'wrong, missing'}</em></div>`:`<div><b>${p}</b><em>ok</em></div>`).join('');$('tip').textContent=r[6]}
+function stop(){au.pause();cancelAnimationFrame(raf);$('hd').style.opacity=0}
+function mv(){const d=au.duration||1;$('hd').style.opacity=1;$('hd').style.left=100*au.currentTime/d+'%';raf=requestAnimationFrame(mv)}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const n=(+document.activeElement.dataset.i+d+R.length)%R.length;pick(n);$('tabs').children[n].focus()};
+$('pl').onclick=()=>{stop();au.currentTime=0;au.play().then(mv).catch(()=>{})};au.onended=stop;pick(0);
+const U='https://ppapi.ai-pc.top/api/v1/assess',CD={curl:`curl ${U} \\\n  -H "Authorization: Bearer $PINPOINT_KEY" \\\n  -F language=en-US \\\n  -F text="think" \\\n  -F audio=@think.wav`,
+py:`import os, requests\n\nwith open("think.wav", "rb") as f:\n    r = requests.post(\n        "${U}",\n        headers={"Authorization": f"Bearer {os.environ['PINPOINT_KEY']}"},\n        data={"language": "en-US", "text": "think"},\n        files={"audio": f},\n        timeout=60,\n    )\nr.raise_for_status()\n\nfor word in r.json().get("words", []):\n    for p in word["phonemes"]:\n        if p["result"] == "wrong":\n            print(p["symbol"], "->", p["heard"] or "(missing)")`,
+js:`import { readFile } from "node:fs/promises";\n\nconst form = new FormData();\nform.append("language", "en-US");\nform.append("text", "think");\nform.append("audio", new Blob([await readFile("think.wav")]), "think.wav");\n\nconst res = await fetch("${U}", {\n  method: "POST",\n  headers: { Authorization: \`Bearer \${process.env.PINPOINT_KEY}\` },\n  body: form,\n});\nconst result = await res.json();\nif (!res.ok) throw new Error(result.detail.code);\n\nfor (const word of result.words ?? [])\n  for (const p of word.phonemes)\n    if (p.result === "wrong") console.log(p.symbol, "->", p.heard || "(missing)");`};
+let cu='curl';const sc=k=>{cu=k;$('cd').textContent=CD[k];$('ct').querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-selected',b.dataset.c==k))};sc('curl');
+$('ct').onclick=e=>{const k=e.target.dataset.c;if(k)sc(k)};
+$('cp').onclick=async()=>{let t='Copied';try{await navigator.clipboard.writeText(CD[cu])}catch{t='Select the text to copy'}$('cp').textContent=t;setTimeout(()=>$('cp').textContent='Copy',1800)};
+const S={Spanish:{Vowels:'a e i o u',Glides:'j w',Consonants:'p b t d k g f s x tʃ m n ɲ l r ɾ ʝ ʃ'},English:{Vowels:'i ɪ ɛ æ ɑ ɔ ʌ ʊ u ɝ eɪ aɪ aʊ oʊ ɔɪ',Consonants:'p b t d k ɡ f v θ ð s z ʃ ʒ tʃ dʒ h m n ŋ l ɹ w j'},Chinese:{Initials:'b p m f d t n l g k h j q x zh ch sh r z c s',Finals:'a o e i u ü -i ai ei ao ou an en ang eng ong er ia ie iao iu ian in iang ing iong ua uo uai ui uan un uang ueng üe üan ün',Tones:'1 2 3 4 5'},Japanese:{Vowels:'a i u e o',Moras:'N cl',Consonants:'k g s z t d n h b p m y r w f v j ch ts sh ky gy ny hy by py my ry dy ty'},French:{Vowels:'i y u e ɛ ø œ ə a o ɔ ɑ̃ ɔ̃ ɛ̃',Glides:'j w ɥ',Consonants:'p b t d k g f v s z ʃ ʒ m n ɲ ŋ l ʁ'},German:{Vowels:'aː a eː ɛː ɛ iː ɪ oː ɔ uː ʊ yː ʏ øː œ ə ɐ aɪ aʊ ɔʏ',Consonants:'p b t d k g f v s z ʃ ʒ ç x h m n ŋ l ʁ j ts pf tʃ dʒ'}};
+$('lt').innerHTML=Object.keys(S).map(k=>`<button aria-pressed="false">${k}</button>`).join('');
+const si=k=>{$('inv').innerHTML='<dl>'+Object.entries(S[k]).map(([a,b])=>`<dt>${a}</dt><dd>${b.split(' ').map(x=>`<span>${x}</span>`).join('')}</dd>`).join('')+'</dl>';[...$('lt').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==k))};si('Spanish');
+$('lt').onclick=e=>{if(e.target.tagName=='BUTTON')si(e.target.textContent)};
+</script>
+</body></html>
