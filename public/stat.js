@@ -7,6 +7,7 @@
   var API = "https://ppapi.ai-pc.top/api/g/", APP = "app.pinpoint.ai-pc.top";
   var host = location.hostname, inApp = host === APP, q = new URLSearchParams(location.search), KEY = "pp_src";
   if (host !== APP && host !== "pinpoint.ai-pc.top" && !window.PP_STAT_TEST) return;      // 本机预览不计数
+  if (location.protocol === "http:" && !window.PP_STAT_TEST) return;                                                     // 马上要转到 https，到了再计
   if (window.PP_STAT_TEST) { API = window.PP_STAT_TEST.api; inApp = !!window.PP_STAT_TEST.app; }
 
   // 自己人的设备和自动程序不计。两个网址各存各的，所以官网存好再去用户页存一次
@@ -23,11 +24,12 @@
 
   var from = "";
   try { from = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) { }
+  if (from === host && /^http:/.test(document.referrer)) from = "";                         // 刚从 http 转过来，是同一次来访的开头
   // 登录和付款跳回来，不算新来的
   var ours = from === host || /(^|\.)ai-pc\.top$|^accounts\.google\.|(^|\.)paddle\.com$/.test(from);
   var page = location.pathname.replace(/index\.html$/, "") || "/";
   var ua = navigator.userAgent;
-  var box = /TikTok|musical_ly|BytedanceWebview/i.test(ua) ? "tiktok" : /Instagram/i.test(ua) ? "instagram" : /FBAN|FBAV/i.test(ua) ? "facebook" :
+  var box = /Barcelona/.test(ua) ? "threads" : /Snapchat/.test(ua) ? "snapchat" : /TikTok|musical_ly|Bytedance|trill_/i.test(ua) ? "tiktok" : /Instagram/i.test(ua) ? "instagram" : /FBAN|FBAV/i.test(ua) ? "facebook" :
     /MicroMessenger/i.test(ua) ? "wechat" : /LinkedInApp/i.test(ua) ? "linkedin" : /\bGSA\//.test(ua) ? "google" : "";
   // 链接上的标记优先；没有标记，看从哪个网站点过来；再没有，看在哪个 App 里打开
   var me = { src: q.get("utm_source") || (ours ? "" : from) || box || "direct", c: q.get("utm_campaign") || (page !== "/" && !inApp ? page.replace(/^\/|\/$/g, "").replace(/\//g, "-") : "") };
