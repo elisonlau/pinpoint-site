@@ -1,0 +1,51 @@
+# Pinpoint
+
+> Pinpoint is a web app that finds the exact sound you mispronounce and shows you how to fix it. It works in six languages: American English, Latin American Spanish, Mandarin Chinese, Japanese, Parisian French and German.
+
+- What it does: you read out loud, and it marks each sound that came out different, what it sounded like instead, a short tip, and a video of the lips and tongue.
+- Free check: read four short things in about a minute, no sign-up. https://pinpoint.ai-pc.top/pronunciation-test/
+- Price (USD): one word or sentence $1.99, paid once. Pro $12.99 a month or $69.99 a year, with two languages, custom lessons and practice chats with Dot, a cartoon character.
+- Refunds: 14 days, any reason. https://pinpoint.ai-pc.top/refund/
+- Where it runs: in the browser on phones and computers. There is no app store version.
+- Limits: it is not an exam, gives no certificate, and can miss a mistake. The on-screen teachers and their voices are computer-generated, not real people.
+- For developers: a pronunciation assessment API that returns a result for each sound. https://pinpoint.ai-pc.top/api/
+- Operated by Liu Xi. Not related to other products called Pinpoint.
+
+## Start here
+- [Free pronunciation test: find the one sound to fix](https://pinpoint.ai-pc.top/pronunciation-test/): Read four short things out loud and see which sound came out different and how to fix it. Six languages, about a minute, free, no sign-up.
+
+## Spanish sounds
+- [How to roll your R in Spanish](https://pinpoint.ai-pc.top/spanish/rolled-r/): Roll the Spanish rr step by step. See what the tongue does, hear pero vs. perro side by side, practice three words, then find out if yours really rolled.
+- [How to say the single R in Spanish](https://pinpoint.ai-pc.top/spanish/single-r/): You already make this sound in “ladder”. See the tap, hear pero vs. perro, and stop using the English R in Spanish.
+- [Spanish vowels: five sounds, and they don’t move](https://pinpoint.ai-pc.top/spanish/vowels/): A, e, i, o, u: one clean sound each. See all five mouth shapes, hear them, and lose the English glide.
+- [B and V in Spanish are the same sound](https://pinpoint.ai-pc.top/spanish/b-and-v/): No difference at all. But there are two ways to say it, and one of them doesn’t exist in English. See it and hear it.
+- [The soft D in Spanish: why “nada” has a th in it](https://pinpoint.ai-pc.top/spanish/soft-d/): Between vowels, the Spanish d is close to the th in this. See it, hear nada and dedo, and learn when to use it.
+- [How to say the Spanish J](https://pinpoint.ai-pc.top/spanish/letter-j/): Stronger than an English h, made at the back. See it, hear jugo and gente, and learn when g sounds the same.
+- [Año vs. ano: how to say “Feliz año nuevo”](https://pinpoint.ai-pc.top/spanish/ano-vs-ano/): Feliz año nuevo needs the ñ. Without it, “ano” means anus. Hear both, see where the tongue goes, and learn to type ñ on any keyboard.
+
+## English sounds
+- [How to pronounce the English TH](https://pinpoint.ai-pc.top/english/th-sound/): Two th sounds, one tongue position. See the mouth, hear think vs. sink, fix the four usual slips, and check your own th sound by sound.
+- [How to pronounce the American R](https://pinpoint.ai-pc.top/english/american-r/): The American R touches nothing. See where the tongue goes, hear red vs. wed, and learn the r after vowels in car and bird.
+- [Light or right? How to tell L from R](https://pinpoint.ai-pc.top/english/light-vs-right/): L touches, R doesn’t. See both tongue positions side by side, hear light and right, and practice pairs that mix people up.
+- [Vest or west? How to say V and W](https://pinpoint.ai-pc.top/english/v-vs-w/): V uses the teeth, W uses round lips. See both, hear vest and west, and stop turning very into wery.
+- [Very or berry? How to say V and B](https://pinpoint.ai-pc.top/english/very-vs-berry/): In Spanish and Korean, v and b blur together. In English they don’t. See the lips, hear very and berry, and practice both.
+- [Ship or sheep? The two vowels people mix up](https://pinpoint.ai-pc.top/english/ship-vs-sheep/): It isn’t only length. The tongue moves and the mouth relaxes. See both vowels, hear ship and sheep, and test yourself.
+- [Bad or bed? Open your mouth wider](https://pinpoint.ai-pc.top/english/bad-vs-bed/): Open wider. See how far the jaw drops for bad and bed, hear both, and fix man vs. men.
+- [Full or fool? English has two “oo” sounds](https://pinpoint.ai-pc.top/english/full-vs-fool/): Look and Luke aren’t the same vowel. See both, hear full and fool, and learn which oo to use.
+- [Walk or work? One small vowel, two very different days](https://pinpoint.ai-pc.top/english/walk-vs-work/): “I walk” or “I work”? One has an r all the way through. See both, hear them, and say the sentence that trips people up.
+- [How to pronounce -ED: t, d or “id”?](https://pinpoint.ai-pc.top/english/ed-endings/): Three sounds, one simple rule. Learn when -ed is t, d or an extra syllable, and hear every example.
+- [English pronunciation for Spanish speakers](https://pinpoint.ai-pc.top/english/for-spanish-speakers/): The six English sounds Spanish speakers mix up most, with mouth videos and pairs you can hear: very, ship, think, yes and more.
+- [English pronunciation for Chinese speakers](https://pinpoint.ai-pc.top/english/for-chinese-speakers/): The six English sounds Chinese speakers mix up most, with mouth videos and pairs you can hear: think, very, light, night and more.
+- [American English pronunciation for Hindi speakers](https://pinpoint.ai-pc.top/english/for-hindi-speakers/): You already speak fluent English. These six sounds are what American listeners miss: v and w, t and d, puffs of air, and vowels.
+- [English pronunciation for Vietnamese speakers](https://pinpoint.ai-pc.top/english/for-vietnamese-speakers/): The six things that make Vietnamese speakers hard to follow in English, with videos and audio: final sounds, s endings, th, and more.
+- [English pronunciation for Korean speakers](https://pinpoint.ai-pc.top/english/for-korean-speakers/): The six English sounds Korean speakers mix up most, with mouth videos and pairs you can hear: fan, very, light, zoo and more.
+
+## Chinese, Japanese, French and German sounds
+- [How to say the Chinese ü](https://pinpoint.ai-pc.top/chinese/u-sound/): The Chinese ü is “ee” with rounded lips. Hear lǜ (green) next to lù (road), see the mouth, and learn when pinyin hides the dots.
+- [How to say the small っ in Japanese](https://pinpoint.ai-pc.top/japanese/small-tsu/): The small っ is a silent beat, not a sound. Hear kitte (stamp) next to kite (come here), and learn to hold it for the right length.
+- [French u vs. ou: tu or tout?](https://pinpoint.ai-pc.top/french/u-vs-ou/): French u is “ee” with rounded lips. French ou is “oo”. Hear tu and tout, rue and roue, see the mouth, and stop mixing them up.
+- [How to say the German ch: ich or ach?](https://pinpoint.ai-pc.top/german/ch-sound/): German ch has two sounds: soft in ich, rough in ach. Hear both, see the tongue, and keep Kirche (church) apart from Kirsche (cherry).
+
+## Compare
+- [A BoldVoice alternative that covers six languages](https://pinpoint.ai-pc.top/boldvoice-alternative/): BoldVoice is strong for American accent video lessons. Pinpoint covers six languages, roasts you in chat, and costs less. A fair comparison.
+- [An ELSA Speak alternative for more than English](https://pinpoint.ai-pc.top/elsa-speak-alternative/): ELSA is a deep English pronunciation app. Pinpoint covers six languages and turns your own conversations into lessons. A fair comparison.
