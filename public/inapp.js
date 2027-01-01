@@ -48,6 +48,8 @@
     var c = a.get("utm_campaign") || (s && s.c), p = a.get("utm_content") || (s && s.p);
     if (c) o.set("utm_campaign", c);
     if (p) o.set("utm_content", p);
+    var n = a.get("learn"); try { n = n || sessionStorage.getItem("pp_learn"); } catch (e) { }
+    if (n && /^[a-z]{2}$/.test(n)) o.set("learn", n);                                        // 推广链接里选好的要练的语言
     if (flat && /^#\/[a-z]{1,12}$/.test(h)) o.set("pp_to", h.slice(2));
     return location.host + location.pathname + "?" + o + (flat ? "" : h);
   }

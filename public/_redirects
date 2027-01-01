@@ -4,14 +4,17 @@
 /tt https://app.pinpoint.ai-pc.top/?utm_source=tiktok#/test 302
 /tt/ https://app.pinpoint.ai-pc.top/?utm_source=tiktok#/test 302
 
-/en https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_english#/test 302
-/en/ https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_english#/test 302
-/zh https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_chinese#/test 302
-/zh/ https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_chinese#/test 302
+/en https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_english&learn=en#/test 302
+/en/ https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_english&learn=en#/test 302
+/zh https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_chinese&learn=zh#/test 302
+/zh/ https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_chinese&learn=zh#/test 302
 
 /tk https://app.pinpoint.ai-pc.top/?utm_source=tiktok#/test 302
 /tk/ https://app.pinpoint.ai-pc.top/?utm_source=tiktok#/test 302
-/tk/en https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_english#/test 302
-/tk/en/ https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_english#/test 302
-/tk/zh https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_chinese#/test 302
-/tk/zh/ https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_chinese#/test 302
+/tk/en https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_english&learn=en#/test 302
+/tk/en/ https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_english&learn=en#/test 302
+/tk/zh https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_chinese&learn=zh#/test 302
+/tk/zh/ https://app.pinpoint.ai-pc.top/?utm_source=tiktok&utm_campaign=tt_chinese&learn=zh#/test 302
+
+/ig/en https://app.pinpoint.ai-pc.top/?utm_source=instagram&utm_campaign=ig_english&learn=en#/test 302
+/ig/en/ https://app.pinpoint.ai-pc.top/?utm_source=instagram&utm_campaign=ig_english&learn=en#/test 302
